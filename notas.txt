@@ -1,0 +1,22 @@
+Estructura de carpetas
+├── app/
+│   ├── layout.tsx
+│   ├── notes/
+│   │   └── page.tsx
+│   └── actions/
+│       └── notes.ts
+├── components/
+│   ├── Header.tsx
+│   ├── Sidebar.tsx
+│   ├── NotesGrid.tsx
+│   ├── NoteCard.tsx
+│   └── NoteModal.tsx
+├── lib/
+│   └── supabase/
+│       ├── client.ts
+│       └── server.ts
+├── types/
+│   └── note.ts
+└── .env.local
+
+Tengo varios archivos .html que representan el diseño de una app de notas similar a Google Keep (cards de notas, grid responsive, modal para editar, sidebar, etc.). Quiero que conviertas estos archivos HTML en componentes funcionales de Next.js (App Router) usando: TypeScript Server y Client Components correctamente separados Supabase como backend (auth + base de datos) Estilos reutilizables (manteniendo el CSS original o migrándolo a módulos o Tailwind si es necesario) Requisitos técnicos: Convierte cada sección del HTML en componentes reutilizables (por ejemplo: NoteCard, NotesGrid, Sidebar, Header, NoteModal). Usa tipado estricto con interfaces o types para las notas. Implementa: Crear nota Editar nota Eliminar nota Listar notas desde Supabase Usa Server Components para obtener datos y Client Components cuando haya interactividad. Usa Server Actions o Route Handlers si es necesario. No uses JavaScript vanilla dentro del HTML, todo debe adaptarse al patrón React. Organiza el código con esta estructura: /app /components /lib (supabase client) /types Incluye: Configuración del cliente de Supabase Tipos TypeScript para la tabla notes Ejemplo del esquema SQL para Supabase Devuélveme: La estructura de carpetas El código completo de los componentes El código de conexión a Supabase Explicación breve de qué va como Server y qué como Client Aquí está el HTML que debes convertir: (PEGAS AQUÍ TU HTML)
