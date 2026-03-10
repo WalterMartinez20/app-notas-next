@@ -1,4 +1,4 @@
-// hooks\useNotes.ts
+// hooks/useNotes.ts
 
 import { useState, useCallback } from "react";
 import { Note, CreateNoteDTO, UpdateNoteDTO } from "@/types/note";
@@ -17,7 +17,7 @@ export function useNotes(initialNotes: Note[] = []) {
       setNotes(data);
     } catch (err: unknown) {
       const errorMessage =
-        err instanceof Error ? err.message : "Error desconocido";
+        err instanceof Error ? err.message : "Error al obtener notas";
       setError(errorMessage);
     } finally {
       setIsLoading(false);
@@ -30,7 +30,7 @@ export function useNotes(initialNotes: Note[] = []) {
       setNotes((prev) => [newNote, ...prev]);
       return true;
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Error");
+      setError(err instanceof Error ? err.message : "Error al crear nota");
       return false;
     }
   };
@@ -43,7 +43,7 @@ export function useNotes(initialNotes: Note[] = []) {
       );
       return true;
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Error");
+      setError(err instanceof Error ? err.message : "Error al actualizar nota");
       return false;
     }
   };
@@ -54,8 +54,17 @@ export function useNotes(initialNotes: Note[] = []) {
       setNotes((prev) => prev.filter((n) => n.id !== id));
       return true;
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Error");
+      setError(err instanceof Error ? err.message : "Error al eliminar notar");
       return false;
+    }
+  };
+
+  const uploadNoteImage = async (file: File) => {
+    try {
+      return await noteService.uploadImage(file);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Error subiendo imagen");
+      return null;
     }
   };
 
@@ -67,5 +76,6 @@ export function useNotes(initialNotes: Note[] = []) {
     addNote,
     updateNote,
     deleteNote,
+    uploadNoteImage,
   };
 }

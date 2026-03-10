@@ -6,18 +6,18 @@ import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
 
 export default function RegisterPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter();
   const supabase = createClient();
 
-  const handleRegister = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleAction = async (formData: FormData) => {
     setIsLoading(true);
     setError(null);
+
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
 
     const { error } = await supabase.auth.signUp({
       email,
@@ -70,7 +70,8 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <form onSubmit={handleRegister} className="flex flex-col gap-5">
+            {/* Usamos 'action' en lugar de 'onSubmit' */}
+            <form action={handleAction} className="flex flex-col gap-5">
               {error && (
                 <div className="p-3 bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg font-medium">
                   {error}
@@ -83,11 +84,10 @@ export default function RegisterPage() {
                 </label>
                 <input
                   type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
+                  name="email"
                   className="w-full rounded-lg border border-slate-200 bg-white h-12 px-4 focus:border-[#fbbd04] focus:ring-1 focus:ring-[#fbbd04] focus:outline-none transition-colors text-slate-900 placeholder:text-slate-400"
                   placeholder="name@example.com"
+                  required
                 />
               </div>
 
@@ -99,11 +99,10 @@ export default function RegisterPage() {
                 </div>
                 <input
                   type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
+                  name="password"
                   className="w-full rounded-lg border border-slate-200 bg-white h-12 px-4 focus:border-[#fbbd04] focus:ring-1 focus:ring-[#fbbd04] focus:outline-none transition-colors text-slate-900 placeholder:text-slate-400"
                   placeholder="••••••••"
+                  required
                 />
               </div>
 

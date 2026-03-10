@@ -1,6 +1,8 @@
-// * Hacemos fetch (peticiones HTTP) a la api
+// services/noteService.ts
+
 import { Note, CreateNoteDTO, UpdateNoteDTO } from "@/types/note";
 
+// * Hacemos fetch (peticiones HTTP) a la api
 export const noteService = {
   async getNotes(): Promise<Note[]> {
     const res = await fetch("/api/notes");
@@ -34,5 +36,20 @@ export const noteService = {
       method: "DELETE",
     });
     if (!res.ok) throw new Error("Error deleting note");
+  },
+
+  // funcion subir imagen
+  async uploadImage(file: File): Promise<string> {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const res = await fetch("/api/storage/upload", {
+      method: "POST",
+      body: formData, // fetch maneja el Content-Type automáticamente para FormData
+    });
+
+    if (!res.ok) throw new Error("Error al subir imagen");
+    const data = await res.json();
+    return data.url;
   },
 };
